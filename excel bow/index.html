@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>智慧病房我BOW BOW</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script defer src="script.js"></script>
+  <style>
+    :root {
+      --tech-bg: linear-gradient(120deg, #181f36 0%, #24c6fe 100%);
+      --section-bg: rgba(27,36,70,0.85);
+      --btn-tech: hwb(167 69% 7%);
+      --btn-check: lch(91.7% 14.27 75.58);
+      --btn-other: hwb(268 78% 5%);
+      --btn-stock: lch(93.18% 22.05 112.34);
+      --btn-phone: lab(87.67% 12.1 1.15);
+      --btn-team: lch(89.46% 19.28 153.73);
+      --btn-sample: lab(94.7% -2.63 19.6);
+    }
+    body {
+      background: var(--tech-bg);
+      color: #e0f6fa;
+      font-family: 'Segoe UI', 'Microsoft JhengHei', sans-serif;
+      margin: 0; padding: 0;
+      min-height: 100vh;
+    }
+    h2 {
+      text-align: center;
+      font-size: 2.0em;
+      letter-spacing: 2px;
+      color: #24d2ff;
+      margin: 44px 0 26px 0;
+      text-shadow: 0 2px 24px #0be8f2bb;
+      font-weight: 700;
+    }
+    .section {
+      background: var(--section-bg);
+      border-radius: 15px;
+      margin: 38px 0 22px 0;
+      box-shadow: 0 3px 24px 0 #10a3e360;
+      padding: 20px 16px 12px 16px;
+    }
+    .section-title {
+      font-size: 1.3em;
+      font-weight: bold;
+      margin-bottom: 13px;
+      margin-top: 0;
+      letter-spacing: 1px;
+      color: #3df6ff;
+      text-shadow: 0 1px 11px #11f6f644;
+    }
+    .btns-area {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 18px;
+      margin-top: 4px;
+    }
+    .btn-tech   { background: var(--btn-tech); color:#1e3a30; }
+    .btn-check  { background: var(--btn-check);}
+    .btn-other  { background: var(--btn-other);}
+    .btn-stock  { background: var(--btn-stock);}
+    .btn-phone  { background: var(--btn-phone);}
+    .btn-team   { background: var(--btn-team);}
+    .btn-sample { background: var(--btn-sample);}
+    button {
+      font-size: 0.9em;
+      border: none;
+      border-radius: 8px;
+      padding: 14px 12px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 2px 10px #20fff922;
+      letter-spacing: 1px;
+      margin-bottom: 3px;
+      transition: box-shadow 0.18s, filter 0.14s, background 0.16s;
+    }
+    button:hover {
+      filter: brightness(1.09);
+      box-shadow: 0 0 22px 7px #27e3ff7b, 0 1px 14px #0001;
+      background: #fff;
+    }
+    #searchKey { font-size: 1.2em; padding: 6px 12px; border-radius: 9px; border: none; background: #1c2949; color: #88f2ff; width: 230px; outline: none; }
+    #result { min-height: 22px; font-size: 1.0em; text-align: center; background: #15294d; border-radius: 10px; margin: 14px auto 28px auto; max-width: 730px; padding: 10px 0 8px 0; color: #ffe68b; letter-spacing: .5px; box-shadow: 0 2px 10px #16eff977; }
+    #voiceStatus { margin-left: 9px; font-size: 0.9em; color: #ff89a5;}
+    @media (max-width: 650px){
+      h2{font-size:1.3em;}
+      .section{padding:10px 3px;}
+      #searchKey{width:110px;}
+      .btns-area{gap:7px;}
+      button{padding:10px 2px;}
+    }
+  </style>
+</head>
+<body>
+  <h2>智慧病房我BOW BOW</h2>
+  <input id="searchKey" placeholder="輸入/說出關鍵字">
+  <button id="searchBtn">搜尋</button>
+  <button id="voiceBtn">🎤語音查詢</button>
+  <span id="voiceStatus"></span>
+  <div id="result"></div>
+  <audio id="audioBox" controls style="display:none"></audio>
+  <div style="margin:8px 0 16px 0;">
+    <button id="resumeBtn">▶️ 繼續播報</button>
+    <button id="pauseBtn">⏸️ 暫停播報</button>
+    <button id="stopBtn">⏹️ 停止播報</button>
+  </div>
+  <hr>
+  <div class="section">
+    <div id="btnArea"></div>
+  </div>
+
+  <script>
+    let tableData = [];
+
+window.onload = function() {
+  // 1. 載入 table.html 解析為陣列
+  fetch('table.html')
+    .then(r => r.text())
+    .then(html => {
+      const temp = document.createElement('div');
+      temp.innerHTML = html;
+      const rows = temp.querySelectorAll('tr');
+      tableData = [];
+      for (let i = 1; i < rows.length; i++) { // 第一行是標題
+        const cells = rows[i].querySelectorAll('td');
+        tableData.push({
+          分頁: cells[0] ? cells[0].innerText : "",
+          名稱: cells[1] ? cells[1].innerText : "",
+          關鍵字: cells[2] ? cells[2].innerText : "",
+          內容: cells[3] ? cells[3].innerText : ""
+        });
+      }
+      renderAllPages();
+    });
+
+  // 搜尋按鈕、Enter 事件
+  document.getElementById('searchBtn').onclick = function(){
+    showResult(document.getElementById('searchKey').value);
+  };
+  document.getElementById('searchKey').onkeyup = function(e){
+    if (e.key === 'Enter') showResult(this.value);
+  };
+
+  // 播報控制
+  document.getElementById('resumeBtn').onclick = function() {
+    document.getElementById('audioBox').play();
+  };
+  document.getElementById('pauseBtn').onclick = function() {
+    document.getElementById('audioBox').pause();
+  };
+  document.getElementById('stopBtn').onclick = function() {
+    let a = document.getElementById('audioBox');
+    a.pause(); a.currentTime = 0;
+  };
+
+  // 語音辨識
+  window.SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const recognition = window.SpeechRecognition ? new window.SpeechRecognition() : null;
+  if (recognition) {
+    recognition.lang = "zh-TW";
+    document.getElementById('voiceBtn').onclick = function () {
+      document.getElementById('voiceStatus').textContent = "請說話…";
+      recognition.start();
+    };
+    recognition.onresult = function (event) {
+      const transcript = event.results[0][0].transcript.trim();
+      document.getElementById('voiceStatus').textContent = "你說: " + transcript;
+      document.getElementById('searchKey').value = transcript;
+      showResult(transcript);
+    };
+    recognition.onerror = function (e) {
+      document.getElementById('voiceStatus').textContent = "語音辨識失敗: " + e.error;
+    };
+  } else {
+    document.getElementById('voiceBtn').style.display = "none";
+    document.getElementById('voiceStatus').textContent = "本瀏覽器不支援語音辨識";
+  }
+};
+
+// 產生所有分頁的按鈕區
+function renderAllPages() {
+  let pages = {};
+  tableData.forEach(row => {
+    if (!pages[row.分頁]) pages[row.分頁] = [];
+    pages[row.分頁].push(row);
+  });
+  const area = document.getElementById('btnArea');
+  area.innerHTML = '';
+  Object.keys(pages).forEach(pageName => {
+    let div = document.createElement('div');
+    div.innerHTML = `<div class="section-title">${pageName}</div>`;
+    pages[pageName].forEach(row => {
+      let btn = document.createElement('button');
+      btn.className = 'btn-tech';
+      btn.textContent = row.名稱;
+      btn.onclick = () => {
+        document.getElementById('searchKey').value = row.名稱;
+        showResult(row.名稱);
+      };
+      div.appendChild(btn);
+    });
+    area.appendChild(div);
+  });
+}
+function normalize(str) {
+  return (str || "")
+    .toLowerCase()
+    .replace(/[\s，、,。．．.．;；:：｜|()\[\]【】《》“”‘’"':;,.!?@#$%^&*\/\-=_+~`·、\u3000-\u303F]/gu, "");
+}
+// 查詢並語音播報（含撥打功能）
+function showResult(keyword) {
+  let key = normalize(keyword);
+  let found = tableData.find(row => {
+    let keys = (row.關鍵字 || '').split(/,|、/);
+    // 包含式模糊比對
+    return keys.some(k => {
+      let nk = normalize(k);
+      return nk && (nk.includes(key) || key.includes(nk));
+    }) || (row.名稱 && (normalize(row.名稱).includes(key) || key.includes(normalize(row.名稱))));
+  });
+  const resultDiv = document.getElementById('result');
+  if (!found) {
+    resultDiv.textContent = "查無此內容";
+    speakGoogleTTS("查無此內容");
+    return;
+  }
+  let content = safeString(found.內容);
+  let phoneType = getPhoneType(content);
+  let html = `<b>${found.名稱}</b><br>${content}`;
+  let speakText = content;
+  let tel = getTelLink(content);
+  if (tel) {
+    html += `<br><button onclick="window.location.href='${tel}'"
+      style="margin-top:10px;font-size:1.1em;background:#28f;border-radius:9px;color:#fff;padding:8px 20px;">
+      📞 撥打</button>`;
+    let tip = phoneType === 'ext' ? "分機" :
+              phoneType === 'mobile6' ? "公務手機" :
+              phoneType === 'mobile' ? "手機" : "電話號碼";
+    speakText = `是${tip}，${numToSpeakStr(content)}，撥打，請點選按鈕。`;
+  }
+  resultDiv.innerHTML = html;
+  speakGoogleTTS(speakText);
+}
+
+// --- 工具函式 ---
+function safeString(val) {
+  if (typeof val === "string") return val.trim();
+  if (typeof val === "number") return String(val);
+  if (Array.isArray(val)) return val.join("、");
+  if (val) return String(val);
+  return "";
+}
+
+function getPhoneType(val) {
+  let str = (val || '').replace(/\s+/g, '');
+  if (/^#6\d{4}$/.test(str)) return 'mobile6'; // 醫院代表號+分機
+  if (/^09\d{8}$/.test(str)) return 'mobile';  // 手機
+  if (/^\d{4}$/.test(str)) return 'ext';       // 四碼分機
+  if (/^\d{7,}$/.test(str)) return 'phone';    // 7碼以上純數字
+  return '';
+}
+
+// 進階：自動組合 tel 連結（#6xxxx 轉換為代表號,分機）
+function getTelLink(val) {
+  let str = (val || '').replace(/\s+/g, '');
+  // 假設醫院代表號為 0223456789，可依需求修改
+  if (/^#6(\d{4})$/.test(str)) return 'tel:0223456789,' + RegExp.$1;
+  if (/^09\d{8}$/.test(str)) return 'tel:' + str;
+  if (/^\d{4}$/.test(str)) return 'tel:0223456789,' + str;
+  if (/^\d{7,}$/.test(str)) return 'tel:' + str;
+  return '';
+}
+
+// 數字朗讀空格分開
+function numToSpeakStr(str) {
+  if (!str) return "";
+  return String(str)
+    .replace(/#/g, '井 ')
+    .replace(/(\d)/g, '$1 ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+// TTS
+async function speakGoogleTTS(txt, cb) {
+  if (!txt) return;
+  const apiKey = "AIzaSyAJzQmb7fetFrJ0XgEXiZvZ6j3f3bmkeWg";
+  const url = `https://texttospeech.googleapis.com/v1/text:synthesize?key=${apiKey}`;
+  const body = {
+    input: { text: txt },
+    voice: { languageCode: "zh-TW", name: "cmn-TW-Standard-A" },
+    audioConfig: { audioEncoding: "MP3", speakingRate: 0.93 }
+  };
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    });
+    const data = await res.json();
+    if (data.audioContent) {
+      const audio = document.getElementById('audioBox');
+      audio.src = "data:audio/mp3;base64," + data.audioContent;
+      audio.style.display = "block";
+      audio.play();
+      if (typeof cb === "function") cb();
+    } else {
+      alert("語音合成失敗：" + JSON.stringify(data));
+      if (typeof cb === "function") cb();
+    }
+  } catch(e) {
+    alert("TTS API 錯誤: " + e.message);
+    if (typeof cb === "function") cb();
+  }
+}
+  </script>
+</body>
+</html>

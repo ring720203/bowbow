@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<!-- saved from url=(0032)http://127.0.0.1:5500/index.html -->
+<html lang="zh-Hant"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <title>智慧病房我BOW BOW</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script defer="" src="./智慧病房我BOW BOW_files/script.js.下載"></script>
+  <style>
+    :root {
+      --tech-bg: linear-gradient(120deg, #181f36 0%, #24c6fe 100%);
+      --section-bg: rgba(27,36,70,0.85);
+      --btn-tech: hwb(167 69% 7%);
+      --btn-check: lch(91.7% 14.27 75.58);
+      --btn-other: hwb(268 78% 5%);
+      --btn-stock: lch(93.18% 22.05 112.34);
+      --btn-phone: lab(87.67% 12.1 1.15);
+      --btn-team: lch(89.46% 19.28 153.73);
+      --btn-sample: lab(94.7% -2.63 19.6);
+    }
+    body {
+      background: var(--tech-bg);
+      color: #e0f6fa;
+      font-family: 'Segoe UI', 'Microsoft JhengHei', sans-serif;
+      margin: 0; padding: 0;
+      min-height: 100vh;
+    }
+    h2 {
+      text-align: center;
+      font-size: 2.0em;
+      letter-spacing: 2px;
+      color: #24d2ff;
+      margin: 44px 0 26px 0;
+      text-shadow: 0 2px 24px #0be8f2bb;
+      font-weight: 700;
+    }
+    .section {
+      background: var(--section-bg);
+      border-radius: 15px;
+      margin: 38px 0 22px 0;
+      box-shadow: 0 3px 24px 0 #10a3e360;
+      padding: 20px 16px 12px 16px;
+    }
+    .section-title {
+      font-size: 1.3em;
+      font-weight: bold;
+      margin-bottom: 13px;
+      margin-top: 0;
+      letter-spacing: 1px;
+      color: #3df6ff;
+      text-shadow: 0 1px 11px #11f6f644;
+    }
+    .btns-area {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 18px;
+      margin-top: 4px;
+    }
+    .btn-tech   { background: var(--btn-tech); color:#1e3a30; }
+    .btn-check  { background: var(--btn-check);}
+    .btn-other  { background: var(--btn-other);}
+    .btn-stock  { background: var(--btn-stock);}
+    .btn-phone  { background: var(--btn-phone);}
+    .btn-team   { background: var(--btn-team);}
+    .btn-sample { background: var(--btn-sample);}
+    button {
+      font-size: 0.9em;
+      border: none;
+      border-radius: 8px;
+      padding: 14px 12px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 2px 10px #20fff922;
+      letter-spacing: 1px;
+      margin-bottom: 3px;
+      transition: box-shadow 0.18s, filter 0.14s, background 0.16s;
+    }
+    button:hover {
+      filter: brightness(1.09);
+      box-shadow: 0 0 22px 7px #27e3ff7b, 0 1px 14px #0001;
+      background: #fff;
+    }
+    #searchKey { font-size: 1.2em; padding: 6px 12px; border-radius: 9px; border: none; background: #1c2949; color: #88f2ff; width: 230px; outline: none; }
+    #result { min-height: 22px; font-size: 1.0em; text-align: center; background: #15294d; border-radius: 10px; margin: 14px auto 28px auto; max-width: 730px; padding: 10px 0 8px 0; color: #ffe68b; letter-spacing: .5px; box-shadow: 0 2px 10px #16eff977; }
+    #voiceStatus { margin-left: 9px; font-size: 0.9em; color: #ff89a5;}
+    @media (max-width: 650px){
+      h2{font-size:1.3em;}
+      .section{padding:10px 3px;}
+      #searchKey{width:110px;}
+      .btns-area{gap:7px;}
+      button{padding:10px 2px;}
+    }
+  </style>
+</head>
+<body>
+  <h2>智慧病房我BOW BOW</h2>
+  <input id="searchKey" placeholder="輸入/說出關鍵字">
+  <button id="searchBtn">搜尋</button>
+  <button id="voiceBtn">🎤語音查詢</button>
+  <span id="voiceStatus"></span>
+  <div id="result"></div>
+  <audio id="audioBox" controls="" style="display:none"></audio>
+  <div style="margin:8px 0 16px 0;">
+    <button id="resumeBtn">▶️ 繼續播報</button>
+    <button id="pauseBtn">⏸️ 暫停播報</button>
+    <button id="stopBtn">⏹️ 停止播報</button>
+  </div>
+  <hr>
+  <div class="section">
+    <div id="btnArea"><div><div class="section-title">技術</div><button class="btn-tech">導尿管置入</button><button class="btn-tech">靜脈留置針置入</button><button class="btn-tech">灌腸</button><button class="btn-tech">重力袋鼻胃管灌食</button><button class="btn-tech">動脈導管置放</button><button class="btn-tech">傷口換藥</button><button class="btn-tech">抽痰</button><button class="btn-tech">皮下注射</button><button class="btn-tech">意識評估</button></div><div><div class="section-title">檢查</div><button class="btn-tech">心導管檢查</button><button class="btn-tech">骨髓穿刺檢查</button><button class="btn-tech">胃鏡檢查</button><button class="btn-tech">動脈栓塞治療</button><button class="btn-tech">轉送評估</button></div><div><div class="section-title">庫房</div><button class="btn-tech">庫房一：A1</button><button class="btn-tech">庫房一：A2</button><button class="btn-tech">庫房一：A3</button><button class="btn-tech">庫房一：A4</button><button class="btn-tech">庫房一：A5</button><button class="btn-tech">庫房一：A6</button><button class="btn-tech">庫房一：A7</button><button class="btn-tech">庫房一：B1</button><button class="btn-tech">庫房一：B2</button><button class="btn-tech">庫房一：B3</button><button class="btn-tech">護理站</button><button class="btn-tech">護理站後方</button><button class="btn-tech">準備室檯面</button><button class="btn-tech">準備室檯面上一櫃</button><button class="btn-tech">準備室檯面上二櫃</button><button class="btn-tech">準備室檯面上三櫃</button><button class="btn-tech">準備室檯面上四櫃</button><button class="btn-tech">準備室檯面下方</button><button class="btn-tech">準備室水槽區上方一櫃</button><button class="btn-tech">準備室水槽區上方二櫃</button><button class="btn-tech">準備室水槽區上方三櫃</button><button class="btn-tech">準備室水槽區上方四櫃</button><button class="btn-tech">準備室貼紙上方</button><button class="btn-tech">準備室麻櫃A.D.C上方</button><button class="btn-tech">準備室麻櫃A.D.C最後一櫃</button></div><div><div class="section-title">跨團隊</div><button class="btn-tech">HN戴定玲</button><button class="btn-tech">營養師</button><button class="btn-tech">感管師</button><button class="btn-tech">復健師</button><button class="btn-tech">個管師</button><button class="btn-tech">復健師</button><button class="btn-tech">藥師</button><button class="btn-tech">呼吸治療師</button><button class="btn-tech">物理治療師</button><button class="btn-tech">職能治療師</button><button class="btn-tech">台中市長</button><button class="btn-tech">總統</button><button class="btn-tech">院長</button></div><div><div class="section-title">病房團隊</div><button class="btn-tech">Dr.李文領</button><button class="btn-tech">Dr.鄭諭聰</button><button class="btn-tech">Dr.梁凱偉</button><button class="btn-tech">Dr.謝育整</button><button class="btn-tech">Dr.林彥伯</button><button class="btn-tech">Dr.蔡天健</button><button class="btn-tech">Dr.賴志泓</button><button class="btn-tech">Dr.吳尚儒</button><button class="btn-tech">Dr.王奇彥</button><button class="btn-tech">Dr.蘇界守</button><button class="btn-tech">Dr.趙泓翔</button><button class="btn-tech">Dr.莊宇權</button><button class="btn-tech">Dr.凃孝澤</button><button class="btn-tech">Dr.蕭宥羽</button><button class="btn-tech">R.劉栗安</button><button class="btn-tech">R.吳孟倫</button><button class="btn-tech">R.葉育汝</button><button class="btn-tech">R.張庭瑄</button><button class="btn-tech">NP.陳燕玲</button><button class="btn-tech">NP.謝佩吟</button><button class="btn-tech">NP.張馥蘭</button><button class="btn-tech">個.唐鈴喬</button><button class="btn-tech">個.趙沁怡</button><button class="btn-tech">營養師黃湘婕</button><button class="btn-tech">心理師陳琳美</button><button class="btn-tech">社工陳柔佳</button><button class="btn-tech">物理治療陳彥文</button></div><div><div class="section-title">分機</div><button class="btn-tech">護理站</button><button class="btn-tech">護理長辦公室</button><button class="btn-tech">負壓一到五床</button><button class="btn-tech">B6-9</button><button class="btn-tech">B12-15</button><button class="btn-tech">B17-18</button><button class="btn-tech">B19-20</button><button class="btn-tech">B21-22</button><button class="btn-tech">B23-24</button><button class="btn-tech">B25-26</button><button class="btn-tech">B27-28</button><button class="btn-tech">B30-32</button><button class="btn-tech">會議室</button><button class="btn-tech">值班室</button><button class="btn-tech">洗頭</button><button class="btn-tech">駐警隊</button><button class="btn-tech">一樓杏一</button><button class="btn-tech">護理部主任</button><button class="btn-tech">彭素貞副主任</button><button class="btn-tech">劉淑芳副主任</button><button class="btn-tech">王素秋督導長</button><button class="btn-tech">張碧華督導長</button><button class="btn-tech">鄧喬鳳督導長</button><button class="btn-tech">陳雅惠督導長</button><button class="btn-tech">洪麗琴督導長</button><button class="btn-tech">侯慧明督導長</button><button class="btn-tech">護資組</button><button class="btn-tech">勤務</button><button class="btn-tech">照護服務員</button><button class="btn-tech">資訊室</button><button class="btn-tech">清潔組</button><button class="btn-tech">工務室</button><button class="btn-tech">中央藥局</button><button class="btn-tech">急診藥局</button><button class="btn-tech">門診藥局</button></div><div><div class="section-title">手機</div><button class="btn-tech">劉淑芳副主任</button><button class="btn-tech">侯慧明督導長</button><button class="btn-tech">林秀玲</button><button class="btn-tech">唐鈴喬</button><button class="btn-tech">張美玉主任</button><button class="btn-tech">彭素貞副主任</button></div><div><div class="section-title">檢體</div><button class="btn-tech">生化</button><button class="btn-tech">常規</button><button class="btn-tech">PT和APTT</button><button class="btn-tech">心肌酵素</button><button class="btn-tech">Lactate</button><button class="btn-tech">血糖</button><button class="btn-tech">傷口培養</button><button class="btn-tech">大便培養</button><button class="btn-tech">體液</button><button class="btn-tech">GAS</button><button class="btn-tech">核醫</button><button class="btn-tech">ESR</button><button class="btn-tech">急件生化</button><button class="btn-tech">小便常規</button><button class="btn-tech">小便培養</button><button class="btn-tech">血液培養</button><button class="btn-tech">T.B.痰液檢體</button><button class="btn-tech">Ammonia</button><button class="btn-tech">黴菌</button><button class="btn-tech">血庫</button></div><div><div class="section-title">其他</div><button class="btn-tech">氣管內管</button><button class="btn-tech">插管氧氣</button><button class="btn-tech">插管時間</button><button class="btn-tech">抽痰</button><button class="btn-tech">固定</button><button class="btn-tech">確認位置</button><button class="btn-tech">轉送</button><button class="btn-tech">轉送前要做</button><button class="btn-tech">針扎</button><button class="btn-tech">口頭醫囑</button><button class="btn-tech">轉送分級一級</button><button class="btn-tech">轉送分級二級</button><button class="btn-tech">轉送分級三A</button><button class="btn-tech">轉送分級三B</button></div></div>
+  </div>
+
+  <script>
+    let tableData = [];
+
+window.onload = function() {
+  // 1. 載入 table.html 解析為陣列
+  fetch('table.html')
+    .then(r => r.text())
+    .then(html => {
+      const temp = document.createElement('div');
+      temp.innerHTML = html;
+      const rows = temp.querySelectorAll('tr');
+      tableData = [];
+      for (let i = 1; i < rows.length; i++) { // 第一行是標題
+        const cells = rows[i].querySelectorAll('td');
+        tableData.push({
+          分頁: cells[0] ? cells[0].innerText : "",
+          名稱: cells[1] ? cells[1].innerText : "",
+          關鍵字: cells[2] ? cells[2].innerText : "",
+          內容: cells[3] ? cells[3].innerText : ""
+        });
+      }
+      renderAllPages();
+    });
+
+  // 搜尋按鈕、Enter 事件
+  document.getElementById('searchBtn').onclick = function(){
+    showResult(document.getElementById('searchKey').value);
+  };
+  document.getElementById('searchKey').onkeyup = function(e){
+    if (e.key === 'Enter') showResult(this.value);
+  };
+
+  // 播報控制
+  document.getElementById('resumeBtn').onclick = function() {
+    document.getElementById('audioBox').play();
+  };
+  document.getElementById('pauseBtn').onclick = function() {
+    document.getElementById('audioBox').pause();
+  };
+  document.getElementById('stopBtn').onclick = function() {
+    let a = document.getElementById('audioBox');
+    a.pause(); a.currentTime = 0;
+  };
+
+  // 語音辨識
+  window.SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const recognition = window.SpeechRecognition ? new window.SpeechRecognition() : null;
+  if (recognition) {
+    recognition.lang = "zh-TW";
+    document.getElementById('voiceBtn').onclick = function () {
+      document.getElementById('voiceStatus').textContent = "請說話…";
+      recognition.start();
+    };
+    recognition.onresult = function (event) {
+      const transcript = event.results[0][0].transcript.trim();
+      document.getElementById('voiceStatus').textContent = "你說: " + transcript;
+      document.getElementById('searchKey').value = transcript;
+      showResult(transcript);
+    };
+    recognition.onerror = function (e) {
+      document.getElementById('voiceStatus').textContent = "語音辨識失敗: " + e.error;
+    };
+  } else {
+    document.getElementById('voiceBtn').style.display = "none";
+    document.getElementById('voiceStatus').textContent = "本瀏覽器不支援語音辨識";
+  }
+};
+
+// 產生所有分頁的按鈕區
+function renderAllPages() {
+  let pages = {};
+  tableData.forEach(row => {
+    if (!pages[row.分頁]) pages[row.分頁] = [];
+    pages[row.分頁].push(row);
+  });
+  const area = document.getElementById('btnArea');
+  area.innerHTML = '';
+  Object.keys(pages).forEach(pageName => {
+    let div = document.createElement('div');
+    div.innerHTML = `<div class="section-title">${pageName}</div>`;
+    pages[pageName].forEach(row => {
+      let btn = document.createElement('button');
+      btn.className = 'btn-tech';
+      btn.textContent = row.名稱;
+      btn.onclick = () => {
+        document.getElementById('searchKey').value = row.名稱;
+        showResult(row.名稱);
+      };
+      div.appendChild(btn);
+    });
+    area.appendChild(div);
+  });
+}
+function normalize(str) {
+  return (str || "")
+    .toLowerCase()
+    .replace(/[\s，、,。．．.．;；:：｜|()\[\]【】《》“”‘’"':;,.!?@#$%^&*\/\-=_+~`·、\u3000-\u303F]/gu, "");
+}
+// 查詢並語音播報（含撥打功能）
+function showResult(keyword) {
+  let key = normalize(keyword);
+  let found = tableData.find(row => {
+    let keys = (row.關鍵字 || '').split(/,|、/);
+    // 包含式模糊比對
+    return keys.some(k => {
+      let nk = normalize(k);
+      return nk && (nk.includes(key) || key.includes(nk));
+    }) || (row.名稱 && (normalize(row.名稱).includes(key) || key.includes(normalize(row.名稱))));
+  });
+  const resultDiv = document.getElementById('result');
+  if (!found) {
+    resultDiv.textContent = "查無此內容";
+    speakGoogleTTS("查無此內容");
+    return;
+  }
+  let content = safeString(found.內容);
+  let phoneType = getPhoneType(content);
+  let html = `<b>${found.名稱}</b><br>${content}`;
+  let speakText = content;
+  let tel = getTelLink(content);
+  if (tel) {
+    html += `<br><button onclick="window.location.href='${tel}'"
+      style="margin-top:10px;font-size:1.1em;background:#28f;border-radius:9px;color:#fff;padding:8px 20px;">
+      📞 撥打</button>`;
+    let tip = phoneType === 'ext' ? "分機" :
+              phoneType === 'mobile6' ? "公務手機" :
+              phoneType === 'mobile' ? "手機" : "電話號碼";
+    speakText = `是${tip}，${numToSpeakStr(content)}，撥打，請點選按鈕。`;
+  }
+  resultDiv.innerHTML = html;
+  speakGoogleTTS(speakText);
+}
+
+// --- 工具函式 ---
+function safeString(val) {
+  if (typeof val === "string") return val.trim();
+  if (typeof val === "number") return String(val);
+  if (Array.isArray(val)) return val.join("、");
+  if (val) return String(val);
+  return "";
+}
+
+function getPhoneType(val) {
+  let str = (val || '').replace(/\s+/g, '');
+  if (/^#6\d{4}$/.test(str)) return 'mobile6'; // 醫院代表號+分機
+  if (/^09\d{8}$/.test(str)) return 'mobile';  // 手機
+  if (/^\d{4}$/.test(str)) return 'ext';       // 四碼分機
+  if (/^\d{7,}$/.test(str)) return 'phone';    // 7碼以上純數字
+  return '';
+}
+
+// 進階：自動組合 tel 連結（#6xxxx 轉換為代表號,分機）
+function getTelLink(val) {
+  let str = (val || '').replace(/\s+/g, '');
+  // 假設醫院代表號為 0223456789，可依需求修改
+  if (/^#6(\d{4})$/.test(str)) return 'tel:0223456789,' + RegExp.$1;
+  if (/^09\d{8}$/.test(str)) return 'tel:' + str;
+  if (/^\d{4}$/.test(str)) return 'tel:0223456789,' + str;
+  if (/^\d{7,}$/.test(str)) return 'tel:' + str;
+  return '';
+}
+
+// 數字朗讀空格分開
+function numToSpeakStr(str) {
+  if (!str) return "";
+  return String(str)
+    .replace(/#/g, '井 ')
+    .replace(/(\d)/g, '$1 ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+// TTS
+async function speakGoogleTTS(txt, cb) {
+  if (!txt) return;
+  const apiKey = "AIzaSyAJzQmb7fetFrJ0XgEXiZvZ6j3f3bmkeWg";
+  const url = `https://texttospeech.googleapis.com/v1/text:synthesize?key=${apiKey}`;
+  const body = {
+    input: { text: txt },
+    voice: { languageCode: "zh-TW", name: "cmn-TW-Standard-A" },
+    audioConfig: { audioEncoding: "MP3", speakingRate: 0.93 }
+  };
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    });
+    const data = await res.json();
+    if (data.audioContent) {
+      const audio = document.getElementById('audioBox');
+      audio.src = "data:audio/mp3;base64," + data.audioContent;
+      audio.style.display = "block";
+      audio.play();
+      if (typeof cb === "function") cb();
+    } else {
+      alert("語音合成失敗：" + JSON.stringify(data));
+      if (typeof cb === "function") cb();
+    }
+  } catch(e) {
+    alert("TTS API 錯誤: " + e.message);
+    if (typeof cb === "function") cb();
+  }
+}
+  </script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+</body></html>
